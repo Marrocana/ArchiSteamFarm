@@ -34,7 +34,7 @@ ASF is a cross-platform C#/.NET Steam automation application. These rules apply 
 
 ## Builds and Tests
 
-Environment: .NET SDK 11, `net11.0`, cross-platform CI.
+Environment: .NET SDK 10, `net10.0`, cross-platform CI.
 
 ```sh
 # Fast iteration
