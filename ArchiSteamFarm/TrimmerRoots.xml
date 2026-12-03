@@ -78,7 +78,7 @@
 	<!-- Required for SteamTokenDumper plugin -->
 	<assembly fullname="System.Runtime">
 		<type fullname="System.Random">
-			<method name="NextInteger" />
+			<method name="Next" />
 		</type>
 	</assembly>
 

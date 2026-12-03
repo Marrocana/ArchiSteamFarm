@@ -257,7 +257,7 @@ public sealed class ArchiWebHandler : IDisposable {
 				return null;
 			}
 
-			int index = hrefText.LastIndexOf('/', StringComparison.Ordinal);
+			int index = hrefText.LastIndexOf('/');
 
 			if ((index <= 0) || (hrefText.Length <= index + 2)) {
 				Bot.ArchiLogger.LogNullError(index);

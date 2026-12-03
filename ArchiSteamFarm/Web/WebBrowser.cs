@@ -768,7 +768,14 @@ public sealed class WebBrowser : IDisposable {
 
 					// Compress the request if caller specified it, so they know that the server supports it, and the content is not compressed yet
 					if (requestOptions.HasFlag(EWebRequestOptions.CompressRequest) && (requestMessage.Content.Headers.ContentEncoding.Count == 0)) {
-						requestMessage.Content = new BrotliCompressedContent(requestMessage.Content, CompressionLevel.SmallestSize);
+						HttpContent originalContent = requestMessage.Content;
+
+						requestMessage.Content = await WebBrowserUtilities.CreateCompressedHttpContent(originalContent, cancellationToken).ConfigureAwait(false);
+
+						if (data is not HttpContent) {
+   							 // We don't need to keep old HttpContent around anymore, help GC
+   							 originalContent.Dispose();
+						}
 					}
 				}
 

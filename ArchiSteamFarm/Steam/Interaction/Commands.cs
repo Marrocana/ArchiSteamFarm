@@ -2953,7 +2953,7 @@ public sealed class Commands {
 			bool forced = false;
 			string definitionToParse = definition;
 
-			if (definitionToParse.EndsWith('!', StringComparison.Ordinal)) {
+			if (definitionToParse.EndsWith('!')) {
 				forced = true;
 				definitionToParse = definitionToParse[..^1];
 			}
@@ -3691,7 +3691,7 @@ public sealed class Commands {
 		EUpdateChannel channel = ASF.GlobalConfig?.UpdateChannel ?? GlobalConfig.DefaultUpdateChannel;
 
 		if (!string.IsNullOrEmpty(channelText)) {
-			if (channelText.EndsWith('!', StringComparison.Ordinal)) {
+			if (channelText.EndsWith('!')) {
 				forced = true;
 				channelText = channelText[..^1];
 			}
@@ -3719,7 +3719,7 @@ public sealed class Commands {
 		EUpdateChannel? channel = null;
 
 		if (!string.IsNullOrEmpty(channelText)) {
-			if (channelText.EndsWith('!', StringComparison.Ordinal)) {
+			if (channelText.EndsWith('!')) {
 				forced = true;
 				channelText = channelText[..^1];
 			}

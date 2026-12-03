@@ -607,7 +607,7 @@ public sealed class CardsFarmer : IAsyncDisposable, IDisposable {
 
 			nameStartIndex += 12;
 
-			int nameEndIndex = name.LastIndexOf('.', StringComparison.Ordinal);
+			int nameEndIndex = name.LastIndexOf('.');
 
 			if (nameEndIndex <= nameStartIndex) {
 				Bot.ArchiLogger.LogNullError(nameEndIndex);
@@ -661,7 +661,7 @@ public sealed class CardsFarmer : IAsyncDisposable, IDisposable {
 					continue;
 				}
 
-				int levelEndIndex = levelText.IndexOf(',', levelStartIndex, StringComparison.Ordinal);
+				int levelEndIndex = levelText.IndexOf(',', levelStartIndex);
 
 				if (levelEndIndex <= levelStartIndex) {
 					Bot.ArchiLogger.LogNullError(levelEndIndex);
