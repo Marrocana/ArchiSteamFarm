@@ -53,7 +53,6 @@ jobs:
           -p:ASFVariant=linux-x64 \
           -p:ContinuousIntegrationBuild=true \
           -p:PublishSingleFile=true \
-          -p:PublishTrimmed=true \
           -r linux-x64 \
           --self-contained \
           --nologo
