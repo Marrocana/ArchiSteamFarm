@@ -39,3 +39,14 @@ jobs:
 
     - name: Run ${{ matrix.configuration }} ArchiSteamFarm.Tests
       run: dotnet test ArchiSteamFarm.Tests -c "${{ matrix.configuration }}" -p:ContinuousIntegrationBuild=true -p:UseAppHost=false --filter TestCategory!=Manual --nologo
+
+    - name: Publish ${{ matrix.configuration }} ArchiSteamFarm
+      run: dotnet publish ArchiSteamFarm -c "${{ matrix.configuration }}" -p:ContinuousIntegrationBuild=true -p:UseAppHost=false --nologo -o ./artifacts/${{ matrix.os }}/${{ matrix.configuration }}
+
+    - name: Upload ${{ matrix.configuration }} artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: ASF-${{ matrix.os }}-${{ matrix.configuration }}
+        path: ./artifacts/${{ matrix.os }}/${{ matrix.configuration }}/
+        if-no-files-found: error
+        retention-days: 14
