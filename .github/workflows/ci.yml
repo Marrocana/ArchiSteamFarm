@@ -41,9 +41,42 @@ jobs:
       run: dotnet test ArchiSteamFarm.Tests -c "${{ matrix.configuration }}" -p:ContinuousIntegrationBuild=true -p:UseAppHost=false --filter TestCategory!=Manual --nologo
 
     - name: Publish ${{ matrix.configuration }} ArchiSteamFarm
+      if: matrix.os != 'ubuntu-latest'
       run: dotnet publish ArchiSteamFarm -c "${{ matrix.configuration }}" -p:ContinuousIntegrationBuild=true -p:UseAppHost=false --nologo -o ./artifacts/${{ matrix.os }}/${{ matrix.configuration }}
 
+    - name: Publish Linux x64 ASF
+      if: matrix.os == 'ubuntu-latest'
+      run: |
+        dotnet publish ArchiSteamFarm \
+          -c "${{ matrix.configuration }}" \
+          -o ./artifacts/linux-x64/${{ matrix.configuration }} \
+          -p:ASFVariant=linux-x64 \
+          -p:ContinuousIntegrationBuild=true \
+          -p:PublishSingleFile=true \
+          -p:PublishTrimmed=true \
+          -r linux-x64 \
+          --self-contained \
+          --nologo
+
+        cp resources/ASF.ico ./artifacts/linux-x64/${{ matrix.configuration }}/ArchiSteamFarm.ico
+
+    - name: Package Linux x64
+      if: matrix.os == 'ubuntu-latest'
+      run: |
+        cd ./artifacts/linux-x64/${{ matrix.configuration }}
+        zip -q -r -1 "../../ASF-linux-x64-${{ matrix.configuration }}.zip" .
+
+    - name: Upload Linux x64 artifact
+      if: matrix.os == 'ubuntu-latest'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ASF-linux-x64-${{ matrix.configuration }}
+        path: ./artifacts/linux-x64/ASF-linux-x64-${{ matrix.configuration }}.zip
+        if-no-files-found: error
+        retention-days: 14
+
     - name: Upload ${{ matrix.configuration }} artifacts
+      if: matrix.os != 'ubuntu-latest'
       uses: actions/upload-artifact@v4
       with:
         name: ASF-${{ matrix.os }}-${{ matrix.configuration }}
