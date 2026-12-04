@@ -63,7 +63,7 @@ jobs:
       if: matrix.os == 'ubuntu-latest'
       run: |
         cd ./artifacts/linux-x64/${{ matrix.configuration }}
-        zip -q -r -1 "../../ASF-linux-x64-${{ matrix.configuration }}.zip" .
+        zip -q -r -1 "../ASF-linux-x64-${{ matrix.configuration }}.zip" .
 
     - name: Upload Linux x64 artifact
       if: matrix.os == 'ubuntu-latest'
