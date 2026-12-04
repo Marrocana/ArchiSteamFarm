@@ -180,7 +180,7 @@ public abstract class SerializableFile : IDisposable {
 			StreamWriter streamWriter = new(fileStream, new UTF8Encoding(false), leaveOpen: true);
 
 			await using (streamWriter.ConfigureAwait(false)) {
-				await streamWriter.WriteAsync(json, cancellationToken).ConfigureAwait(false);
+				await streamWriter.WriteAsync(json.AsMemory(), cancellationToken).ConfigureAwait(false);
 				await streamWriter.FlushAsync(cancellationToken).ConfigureAwait(false);
 			}
 
